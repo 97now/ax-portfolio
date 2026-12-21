@@ -1,10 +1,12 @@
-function renderProjectCards(grid) {
+function renderProjectCards(grid, openVideo) {
   const template = document.querySelector("#project-card");
 
   for (const project of projects) {
     const card = template.content.cloneNode(true);
-    card.querySelector(".card-preview").classList.add(`preview-${project.theme}`);
     card.querySelector(".project-category").textContent = project.category;
+    const status = card.querySelector(".project-status");
+    status.textContent = project.status ?? "";
+    status.hidden = !project.status;
     card.querySelector("h3").textContent = project.title;
     card.querySelector(".card-summary").textContent = project.summary;
 
@@ -18,7 +20,16 @@ function renderProjectCards(grid) {
     const link = card.querySelector(".card-link");
     link.href = `./project.html?id=${encodeURIComponent(project.id)}`;
     link.setAttribute("aria-label", `${project.title} 상세 보기`);
-    grid.append(card);
+    const video = card.querySelector("[data-card-video]");
+    video.hidden = !bindProjectVideo(video, project, openVideo);
+
+    if (project.featured) {
+      card.querySelector(".project-card").classList.add("featured");
+      card.querySelector(".featured-label").hidden = false;
+      grid.prepend(card);
+    } else {
+      grid.append(card);
+    }
   }
 }
 
@@ -26,15 +37,11 @@ function renderDemoVideos(list, openVideo) {
   const template = document.querySelector("#video-card");
 
   for (const project of projects) {
-    const preview = drivePreviewUrl(project.driveVideoUrl);
-    if (!preview) continue;
-
     const card = template.content.cloneNode(true);
     const trigger = card.querySelector("button");
-    const title = project.videoTitle ?? project.title;
-    card.querySelector(".video-name").textContent = title;
-    trigger.setAttribute("aria-label", `${title} 재생`);
-    trigger.addEventListener("click", () => openVideo(trigger, title, preview));
+    if (!bindProjectVideo(trigger, project, openVideo)) continue;
+
+    card.querySelector(".video-name").textContent = project.videoTitle ?? project.title;
     list.append(card);
   }
 }
@@ -64,9 +71,16 @@ function renderProjectDetail(detail, openVideo) {
   for (const field of detail.querySelectorAll("[data-field]")) {
     field.textContent = project[field.dataset.field] ?? "";
   }
+  detail.querySelector(".project-status").hidden = !project.status;
 
   renderFlow(detail.querySelector("[data-process]"), project.process);
   renderFlow(detail.querySelector("[data-architecture]"), project.architecture);
+
+  if (project.implementation?.length) {
+    const implementation = detail.querySelector("[data-implementation]");
+    renderFlow(implementation.querySelector("ul"), project.implementation);
+    implementation.hidden = false;
+  }
 
   if (project.questionExamples?.length) {
     const examples = detail.querySelector("[data-question-examples]");
@@ -89,14 +103,19 @@ function renderProjectDetail(detail, openVideo) {
     results.append(term, definition);
   }
 
-  const preview = drivePreviewUrl(project.driveVideoUrl);
-  if (preview) {
-    const demo = detail.querySelector("[data-demo-section]");
-    const trigger = demo.querySelector("[data-open-video]");
-    trigger.addEventListener("click", () => openVideo(trigger, project.videoTitle ?? project.title, preview));
-    demo.hidden = false;
-  }
+  const demo = detail.querySelector("[data-demo-section]");
+  demo.hidden = !bindProjectVideo(demo.querySelector("[data-open-video]"), project, openVideo);
   detail.hidden = false;
+}
+
+function bindProjectVideo(trigger, project, openVideo) {
+  const preview = drivePreviewUrl(project.driveVideoUrl);
+  if (!preview) return false;
+
+  const title = project.videoTitle ?? project.title;
+  trigger.setAttribute("aria-label", `${title} 재생`);
+  trigger.addEventListener("click", () => openVideo(trigger, title, preview));
+  return true;
 }
 
 function drivePreviewUrl(shareUrl) {
@@ -178,7 +197,10 @@ const projectGrid = document.querySelector("[data-project-grid]");
 const projectDetail = document.querySelector("[data-project-detail]");
 const videoList = document.querySelector("[data-video-list]");
 const posterDialog = document.querySelector("[data-poster-dialog]");
-if (projectGrid) renderProjectCards(projectGrid);
+if (projectGrid) renderProjectCards(projectGrid, openVideo);
 if (projectDetail) renderProjectDetail(projectDetail, openVideo);
 if (videoList) renderDemoVideos(videoList, openVideo);
 if (posterDialog) setupPosterPreviews(posterDialog);
+
+const linkedDetails = document.getElementById(location.hash.slice(1));
+if (linkedDetails instanceof HTMLDetailsElement) linkedDetails.open = true;

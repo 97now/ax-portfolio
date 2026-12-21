@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AX 직무에 지원하는 김현재의 포트폴리오입니다. AI와 RPA를 활용한 업무 개선 프로젝트를 소개합니다.">
-  <meta name="theme-color" content="#f5f7f4">
+  <meta name="theme-color" content="#101e32">
   <title>김현재 | AX 직무 포트폴리오</title>
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/projects.js" defer></script>
@@ -29,19 +29,20 @@
     <section class="hero" id="about" aria-labelledby="intro-title">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="hero-label">김현재 · AX 직무 지원</p>
-          <h1 id="intro-title">반복 업무를 줄이고<br>판단에 집중하게 합니다</h1>
-          <p class="hero-description">RPA 설계·개발·운영과 PM·PL 경험을 바탕으로 현업의 업무를 개선합니다. 채용과 사내 업무 지원에 AI를 적용했고, 현재는 계약서 검토에 AI를 활용하는 PoC를 진행하고 있습니다.</p>
+          <p class="hero-label">AX 직무 지원</p>
+          <h1 id="intro-title">김현재</h1>
+          <p class="hero-headline">AI PoC 설계·개발부터 RPA 구축·운영까지</p>
+          <p class="hero-description">RPA PM·PL로 과제와 운영을 관리했습니다. 채용과 사내 업무 지원에 AI를 적용했고, 현재는 계약서 검토 PoC를 진행 중입니다.</p>
           <a class="button button-primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
         </div>
-        <figure class="hero-flow">
-          <figcaption><span class="flow-indicator" aria-hidden="true"></span> AX 업무 흐름</figcaption>
-          <ol class="hero-steps">
-            <li><span class="hero-step-icon" aria-hidden="true">≡</span><div><strong>업무 파악</strong><span>입력 자료, 반복 작업, 예외 조건</span></div><span class="hero-step-number" aria-hidden="true">01</span></li>
-            <li><span class="hero-step-icon" aria-hidden="true">◇</span><div><strong>AI · RPA 적용</strong><span>정보 추출, 분류, 시스템 연계</span></div><span class="hero-step-number" aria-hidden="true">02</span></li>
-            <li><span class="hero-step-icon" aria-hidden="true">✓</span><div><strong>검증 및 운영</strong><span>담당자 검토, 결과 기록, 개선</span></div><span class="hero-step-number" aria-hidden="true">03</span></li>
-          </ol>
-        </figure>
+        <section class="hero-experience" aria-labelledby="hero-experience-title">
+          <h2 id="hero-experience-title">주요 경험</h2>
+          <ul class="hero-experience-list" role="list">
+            <li><a href="#projects"><span><strong>AI PoC 설계·개발</strong><span>n8n 채용 업무 자동화 · Dify 사내 업무 지원</span></span></a></li>
+            <li><a href="#rpa-career-title"><span><strong>RPA 구축·운영 및 PM·PL</strong><span>업무 자동화 설계 · 공통 모듈화 · 운영 고도화</span></span></a></li>
+            <li><a href="#education-title"><span><strong>생성형 AI 교육 및 프로젝트 지도</strong><span>프롬프트 실습 · 구현 피드백 · 취업 준비 상담</span></span></a></li>
+          </ul>
+        </section>
       </div>
     </section>
 
@@ -49,20 +50,26 @@
       <div class="section-heading">
         <div>
           <h2 id="projects-title">AI 및 AX 프로젝트</h2>
-          <p>업무 문제와 개선 과정을 사례별로 살펴봅니다.</p>
         </div>
       </div>
       <div class="project-grid" data-project-grid></div>
       <noscript><p>프로젝트 목록을 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
       <template id="project-card">
         <article class="project-card">
-          <div class="card-preview" aria-hidden="true"><ol class="card-flow"></ol></div>
           <div class="card-copy">
-            <p class="project-category"></p>
+            <p class="featured-label" hidden>대표 프로젝트</p>
+            <div class="project-meta">
+              <p class="project-category"></p>
+              <span class="project-status" hidden></span>
+            </div>
             <h3></h3>
             <p class="card-summary"></p>
-            <a class="card-link">프로젝트 상세 <span aria-hidden="true">↗</span></a>
+            <div class="card-actions">
+              <a class="button button-secondary card-link">프로젝트 상세</a>
+              <button type="button" class="button button-secondary" data-card-video hidden><span aria-hidden="true">▶</span> 시연 영상</button>
+            </div>
           </div>
+          <div class="card-preview" aria-hidden="true"><ol class="card-flow"></ol></div>
         </article>
       </template>
     </section>
@@ -139,7 +146,7 @@
                 <span class="career-period"><time datetime="2023-06">2023.06</time> ~ <time datetime="2024-05">2024.05</time></span>
                 <strong>한국마사회 2차 RPA 고도화</strong>
                 <span class="career-role">PL · 개발 일정 및 품질 관리, 운영 체계 고도화</span>
-                <span class="career-result">신규 과제 추가 리드타임 <b>50% 이상 단축</b></span>
+                <span class="career-result">표준 프레임워크 확장 · 스케줄링과 로그 관리 도입</span>
               </summary>
               <ul>
                 <li>표준 프레임워크를 확장하고 RPA 운영 체계를 개선했습니다.</li>
@@ -150,8 +157,8 @@
               <summary>
                 <span class="career-period"><time datetime="2023-04">2023.04</time> ~ <time datetime="2023-06">2023.06</time></span>
                 <strong>한국예탁결제원 RPA 운영 개선 및 확산</strong>
-                <span class="career-role">PM · 과제 분석, 설계 총괄 및 운영 관리</span>
-                <span class="career-result">운영 성공률 <b>95%</b> · 처리시간 <b>60~80% 단축</b> · 신규 개발 속도 <b>50% 이상 향상</b></span>
+                <span class="career-role">PM · 설계 총괄 및 운영 관리</span>
+                <span class="career-result">120개 과제 분석 · 세션 관리와 입력 검증 공통 모듈화</span>
               </summary>
               <ul>
                 <li>120개 과제를 분석하고 세션 관리, 입력 검증, 파일 입출력, 팝업 처리를 공통 모듈로 구성했습니다.</li>
@@ -226,35 +233,26 @@
                 </dd>
               </div>
             </dl>
-            <a class="button poster-archive-link" href="#student-posters">전체 포스터 13개 보기 <span aria-hidden="true">↓</span></a>
+            <details class="poster-archive" id="student-posters">
+              <summary>전체 포스터 13개 <span class="archive-show">보기</span><span class="archive-hide">접기</span></summary>
+              <ul class="poster-gallery">
+                <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1yYeQh3_gL2qK6pEcaUPlsTqHbEamLTKH/view?usp=drivesdk" target="_blank" rel="noopener">개인 맞춤형 학습문제 생성기</a></li>
+                <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1PLQzfPShJ8NYA5VMAJ5Zf3XebePSU_lR/view?usp=drivesdk" target="_blank" rel="noopener">현장 안전관리 지원 도구</a></li>
+                <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1jNS32jS459ArajF-hqSyVxDN_cV2Ekc3/view?usp=drivesdk" target="_blank" rel="noopener">교회 회계 반복 업무 자동화</a></li>
+                <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1otixZTQ8Jo6R2cVRbhN96ma2oS3JwNwQ/view?usp=drivesdk" target="_blank" rel="noopener">실시간 재고 감지 및 구매 보조</a></li>
+                <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1xMoKKqKjOx5Vha4yrse_-CKDcZi_rBG8/view?usp=drivesdk" target="_blank" rel="noopener">경조기 배송 자동 요청</a></li>
+                <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1UtYF95URPGto2kxUy5cJS8at0BQ618nv/view?usp=drivesdk" target="_blank" rel="noopener">CAST:ON 배스낚시 필드 리포트</a></li>
+                <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1MBA7BUDmyPr3Y_CgYVSqjcy475TXYcP-/view?usp=drivesdk" target="_blank" rel="noopener">VISTA Voyage 맞춤형 여행 일정</a></li>
+                <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1txRFK55HQHqbrI-9C62ddteVLmdM2c7j/view?usp=drivesdk" target="_blank" rel="noopener">세변지감 투자 리서치 자동화</a></li>
+                <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/179rA6RmT2EEckI4nY1F6BskpFGNRXCxA/view?usp=drivesdk" target="_blank" rel="noopener">최저가 알리미 챗봇</a></li>
+                <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1ipbYH_IcIvqS_CCMZs_7itS75KDpubwg/view?usp=drivesdk" target="_blank" rel="noopener">ORDERFIT 매장 발주 추천</a></li>
+                <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1bJEDAaGaNXZA6CvTElFGfOJqQ0gKSNfU/view?usp=drivesdk" target="_blank" rel="noopener">필연 웹소설 집필·검증 자동화</a></li>
+                <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1GDQeRpBx982qSqlr_ZUasavKTsuaMbJv/view?usp=drivesdk" target="_blank" rel="noopener">AI Designer</a></li>
+                <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1Q6larBHp445v_XBJAL_9c9dbSeOeLinC/view?usp=drivesdk" target="_blank" rel="noopener">법 대시보드</a></li>
+              </ul>
+            </details>
           </section>
         </section>
-      </div>
-    </section>
-
-    <section class="section student-posters" id="student-posters" aria-labelledby="student-posters-title">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <h2 id="student-posters-title">수강생 프로젝트 포스터</h2>
-            <p>경기도일자리재단 생성형 AI 교육 수강생 제작</p>
-          </div>
-        </div>
-        <ul class="poster-gallery">
-          <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1yYeQh3_gL2qK6pEcaUPlsTqHbEamLTKH/view?usp=drivesdk" target="_blank" rel="noopener">개인 맞춤형 학습문제 생성기</a></li>
-          <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1PLQzfPShJ8NYA5VMAJ5Zf3XebePSU_lR/view?usp=drivesdk" target="_blank" rel="noopener">현장 안전관리 지원 도구</a></li>
-          <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1jNS32jS459ArajF-hqSyVxDN_cV2Ekc3/view?usp=drivesdk" target="_blank" rel="noopener">교회 회계 반복 업무 자동화</a></li>
-          <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1otixZTQ8Jo6R2cVRbhN96ma2oS3JwNwQ/view?usp=drivesdk" target="_blank" rel="noopener">실시간 재고 감지 및 구매 보조</a></li>
-          <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1xMoKKqKjOx5Vha4yrse_-CKDcZi_rBG8/view?usp=drivesdk" target="_blank" rel="noopener">경조기 배송 자동 요청</a></li>
-          <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1UtYF95URPGto2kxUy5cJS8at0BQ618nv/view?usp=drivesdk" target="_blank" rel="noopener">CAST:ON 배스낚시 필드 리포트</a></li>
-          <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1MBA7BUDmyPr3Y_CgYVSqjcy475TXYcP-/view?usp=drivesdk" target="_blank" rel="noopener">VISTA Voyage 맞춤형 여행 일정</a></li>
-          <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1txRFK55HQHqbrI-9C62ddteVLmdM2c7j/view?usp=drivesdk" target="_blank" rel="noopener">세변지감 투자 리서치 자동화</a></li>
-          <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/179rA6RmT2EEckI4nY1F6BskpFGNRXCxA/view?usp=drivesdk" target="_blank" rel="noopener">최저가 알리미 챗봇</a></li>
-          <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1ipbYH_IcIvqS_CCMZs_7itS75KDpubwg/view?usp=drivesdk" target="_blank" rel="noopener">ORDERFIT 매장 발주 추천</a></li>
-          <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1bJEDAaGaNXZA6CvTElFGfOJqQ0gKSNfU/view?usp=drivesdk" target="_blank" rel="noopener">필연 웹소설 집필·검증 자동화</a></li>
-          <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1GDQeRpBx982qSqlr_ZUasavKTsuaMbJv/view?usp=drivesdk" target="_blank" rel="noopener">수강생 프로젝트 포스터 12</a></li>
-          <li><a class="poster-card" data-poster-preview href="https://drive.google.com/file/d/1Q6larBHp445v_XBJAL_9c9dbSeOeLinC/view?usp=drivesdk" target="_blank" rel="noopener">수강생 프로젝트 포스터 13</a></li>
-        </ul>
       </div>
     </section>
   </main>

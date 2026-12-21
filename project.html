@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7f4">
+  <meta name="theme-color" content="#101e32">
   <title>프로젝트 상세 | 김현재 AX 포트폴리오</title>
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/projects.js" defer></script>
@@ -30,7 +30,10 @@
       <header class="detail-hero">
         <div class="container">
           <a class="back-link" href="./index.html#projects"><span aria-hidden="true">←</span> 프로젝트 목록</a>
-          <div class="detail-meta"><p class="project-category" data-field="category"></p></div>
+          <div class="project-meta detail-meta">
+            <p class="project-category" data-field="category"></p>
+            <span class="project-status" data-field="status" hidden></span>
+          </div>
           <h1 data-field="title"></h1>
           <p class="detail-summary" data-field="summary"></p>
           <p class="detail-role"><strong>수행 역할</strong> <span data-field="role"></span></p>
@@ -50,6 +53,11 @@
         <section class="detail-section" aria-labelledby="architecture-title">
           <h2 id="architecture-title">시스템 아키텍처</h2>
           <ol class="detail-flow architecture-flow" data-architecture></ol>
+        </section>
+
+        <section class="detail-section" aria-labelledby="implementation-title" data-implementation hidden>
+          <h2 id="implementation-title">기술 구현 상세</h2>
+          <ul class="implementation-list" role="list"></ul>
         </section>
 
         <section class="detail-section" aria-labelledby="question-examples-title" data-question-examples hidden>
