@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#faf9f6">
   <title>김현재 | AX 포트폴리오 v3</title>
   <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/story.css">
+  <link rel="stylesheet" href="assets/css/story.css?v=3.1">
   <script src="assets/js/projects.js" defer></script>
-  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/site.js?v=3.1" defer></script>
   <script src="assets/js/story.js" defer></script>
 </head>
 <body class="story-home" id="top">
@@ -319,6 +319,16 @@
       <a href="#about" data-story-link>처음으로 <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+
+  <dialog class="project-dialog" data-project-dialog aria-labelledby="project-detail-title">
+    <div class="project-dialog-bar">
+      <span>프로젝트 상세</span>
+      <form method="dialog"><button type="submit" class="button button-secondary project-dialog-close" autofocus>닫기 <span aria-hidden="true">×</span></button></form>
+    </div>
+    <div class="project-dialog-body">
+      <article data-dialog-detail></article>
+    </div>
+  </dialog>
 
   <dialog class="drive-dialog" data-video-dialog aria-labelledby="video-title">
     <div class="drive-dialog-header">

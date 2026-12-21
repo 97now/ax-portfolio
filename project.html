@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#faf9f6">
   <title>프로젝트 상세 | 김현재 AX 포트폴리오</title>
   <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/story.css">
+  <link rel="stylesheet" href="assets/css/story.css?v=3.1">
   <script src="assets/js/projects.js" defer></script>
-  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/site.js?v=3.1" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -27,59 +27,7 @@
 
   <main id="main" tabindex="-1">
     <noscript><div class="container section"><h1>프로젝트 상세</h1><p>내용을 보려면 브라우저에서 JavaScript를 켜 주세요.</p><a href="./index.html#projects">프로젝트 목록</a></div></noscript>
-    <article data-project-detail hidden>
-      <header class="detail-hero">
-        <div class="container">
-          <a class="back-link" href="./index.html#projects"><span aria-hidden="true">←</span> 프로젝트 목록</a>
-          <div class="project-meta detail-meta">
-            <p class="project-category" data-field="category"></p>
-            <span class="project-status" data-field="status" hidden></span>
-          </div>
-          <h1 data-field="title"></h1>
-          <p class="detail-summary" data-field="summary"></p>
-          <p class="detail-role"><strong>수행 역할</strong> <span data-field="role"></span></p>
-        </div>
-      </header>
-      <div class="container detail-content">
-        <div class="problem-solution">
-          <section aria-labelledby="problem-title"><h2 id="problem-title">문제점</h2><p data-field="problem"></p></section>
-          <section aria-labelledby="solution-title"><h2 id="solution-title">개선 방안</h2><p data-field="solution"></p></section>
-        </div>
-
-        <section class="detail-section" aria-labelledby="process-title">
-          <h2 id="process-title">업무 흐름과 구현 프로세스</h2>
-          <ol class="detail-flow" data-process></ol>
-        </section>
-
-        <section class="detail-section" aria-labelledby="architecture-title">
-          <h2 id="architecture-title">시스템 아키텍처</h2>
-          <ol class="detail-flow architecture-flow" data-architecture></ol>
-        </section>
-
-        <section class="detail-section" aria-labelledby="implementation-title" data-implementation hidden>
-          <h2 id="implementation-title">기술 구현 상세</h2>
-          <ul class="implementation-list" role="list"></ul>
-        </section>
-
-        <section class="detail-section" aria-labelledby="question-examples-title" data-question-examples hidden>
-          <h2 id="question-examples-title">면접 질문 예시</h2>
-          <ul class="question-examples"></ul>
-        </section>
-
-        <section class="detail-section" aria-labelledby="results-title">
-          <h2 id="results-title">수행 역할 및 성과</h2>
-          <p data-field="contribution"></p>
-          <h3>구현 결과</h3>
-          <dl class="results-list" data-results></dl>
-          <div data-next-step hidden><h3>실제 도입 시 확장 방안</h3><p data-field="nextStep"></p></div>
-        </section>
-
-        <section class="demo-section" aria-labelledby="demo-title" data-demo-section hidden>
-          <div><h2 id="demo-title">프로젝트 시연 영상</h2><p>구현 흐름과 화면을 영상으로 확인할 수 있습니다.</p></div>
-          <button type="button" class="button button-primary" data-open-video><span aria-hidden="true">▶</span> 시연 영상 보기</button>
-        </section>
-      </div>
-    </article>
+    <article data-project-detail hidden></article>
     <section class="section container" data-project-missing hidden>
       <h1>프로젝트를 찾을 수 없습니다</h1>
       <p>프로젝트 목록에서 확인할 사례를 선택해 주세요.</p>

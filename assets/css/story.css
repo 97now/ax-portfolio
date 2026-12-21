@@ -211,6 +211,8 @@
 }
 .chapter-nav a:hover { border-color: var(--accent); }
 .approach-section, .career-section, .education-section { padding-block: clamp(26px, 4.8vw, 56px); }
+.career-section { padding-block-end: 0; }
+.career-section + .education-section { padding-block-start: clamp(20px, 3.4vw, 40px); }
 .approach-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 17px; }
 .approach-grid article {
   padding: 15px;
@@ -234,6 +236,42 @@
 .story-panel .featured .card-preview { background: var(--dark); }
 .story-panel .featured .card-flow li { border-color: #92a18f; background: #3d5443; }
 .story-panel .featured .card-flow li:nth-child(2) { background: #e8ece3; color: var(--dark); }
+
+.story-root:has(.project-dialog[open]) { overflow: hidden; }
+.project-dialog {
+  width: min(1040px, calc(100% - 32px));
+  max-width: none;
+  max-height: min(88vh, 860px);
+  max-height: min(88dvh, 860px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 70px rgb(0 0 0 / .18);
+}
+.project-dialog[open] { display: flex; flex-direction: column; }
+.project-dialog::backdrop { background: rgb(32 37 33 / .5); }
+.project-dialog-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px clamp(12px, 3vw, 24px);
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+  font-size: .94rem;
+  font-weight: 700;
+}
+.project-dialog-close { min-height: 40px; }
+.project-dialog-close span { margin-inline-start: 4px; font-size: 1.18em; }
+.project-dialog-body { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.project-dialog .detail-hero { padding-block: 24px 28px; }
+.project-dialog .detail-meta { margin-top: 0; }
+.project-dialog .back-link { display: none; }
 
 .story-motion [data-reveal] {
   transition: opacity .64s ease, transform .64s cubic-bezier(.18, .66, .31, 1);
@@ -262,6 +300,7 @@
   .intro-break { display: none; }
   .choice-grid { max-width: 395px; gap: 12px; }
   .choice-surface { min-height: 164px; border-radius: 13px; }
+  .project-dialog { width: calc(100% - 20px); max-height: calc(100dvh - 24px); }
 }
 
 @media (hover: none) {
