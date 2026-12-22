@@ -273,40 +273,32 @@ h3 { font-size: 1.2rem; line-height: 1.38; letter-spacing: -.036em; word-break: 
 .video-gallery { border-top: 1px solid var(--line); background: var(--white); }
 .video-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: clamp(14px, 2vw, 24px);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.video-card {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  width: 100%;
-  min-height: 68px;
-  padding: 12px 15px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--paper);
-  color: var(--ink);
-  text-align: left;
-  font-weight: 800;
-  cursor: pointer;
-}
-.video-card:hover { border-color: var(--accent); background: var(--wash); }
-.video-play {
+.video-row {
   display: grid;
-  flex: 0 0 34px;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--white);
-  font-size: .75rem;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 42px);
+  padding: clamp(16px, 2.8vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  scroll-margin-top: 16px;
 }
-.video-name { word-break: keep-all; }
+.video-copy h3 { font-size: clamp(1.1rem, 2.15vw, 1.54rem); line-height: 1.35; }
+.video-copy :is(h2, h3, p) { word-break: keep-all; }
+.video-copy p { margin-top: 8px; color: var(--muted); }
+.video-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--dark);
+}
+.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 .skill-section { border-block: 1px solid var(--line); background: var(--wash); }
 .skill-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 22px; }
@@ -520,18 +512,7 @@ h3 { font-size: 1.2rem; line-height: 1.38; letter-spacing: -.036em; word-break: 
   padding-block: 13px;
   border-block: 1px solid var(--line);
 }
-.demo-section {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 43px;
-  padding: clamp(16px, 3vw, 30px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--wash);
-}
+.demo-section { margin-bottom: clamp(24px, 4vw, 42px); }
 [data-project-missing] p { margin-block: 10px; }
 
 .drive-dialog {
@@ -567,7 +548,6 @@ h3 { font-size: 1.2rem; line-height: 1.38; letter-spacing: -.036em; word-break: 
 }
 .close-button:hover { border-color: var(--accent); }
 .drive-content iframe { display: block; width: 100%; border: 0; }
-[data-video-dialog] iframe { aspect-ratio: 16 / 9; max-height: 72vh; background: var(--dark); }
 .poster-dialog { width: min(1000px, calc(100% - 32px)); }
 .poster-dialog iframe { height: min(70vh, 760px); background: var(--paper); }
 .drive-dialog-footer {
@@ -588,6 +568,7 @@ h3 { font-size: 1.2rem; line-height: 1.38; letter-spacing: -.036em; word-break: 
   .hero-inner { grid-template-columns: 1fr; gap: 32px; }
   .hero-experience { max-width: 560px; }
   .experience-grid { grid-template-columns: 1fr; }
+  .video-row { grid-template-columns: 1fr; }
   .detail-flow { grid-auto-flow: row; grid-template-columns: 1fr; }
   .detail-flow li:not(:last-child)::after { top: 100%; left: 23px; width: 0; height: 19px; border: 0; border-left: 1px solid #8093a9; }
 }
@@ -597,7 +578,7 @@ h3 { font-size: 1.2rem; line-height: 1.38; letter-spacing: -.036em; word-break: 
   .header-inner { flex-wrap: wrap; gap: 6px 16px; padding-block: 10px; }
   .site-nav { flex-basis: 100%; justify-content: space-between; gap: 4px 8px; }
   .hero h1 { font-size: clamp(3.4rem, 14vw, 4.35rem); }
-  .project-grid, .project-card.featured, .video-list, .skill-layout, .problem-solution { grid-template-columns: 1fr; }
+  .project-grid, .project-card.featured, .skill-layout, .problem-solution { grid-template-columns: 1fr; }
   .skill-list > div { grid-template-columns: 1fr; gap: 3px; }
   .featured .card-preview { min-height: 111px; }
   .implementation-list li { grid-template-columns: 1fr; gap: 4px; }

@@ -68,6 +68,7 @@ const projects = [
     ],
     nextStep: "실제 도입 시에는 이력서 다운로드와 NAS 등록을 자동화해 접수 단계까지 연결할 수 있습니다.",
     videoTitle: "GMB AI Agent 면접 질문 생성",
+    videoDescription: "NAS에 올린 이력서에서 지원자별 면접 질문을 만들고 이메일로 보내는 n8n 워크플로입니다.",
     driveVideoUrl: "https://drive.google.com/file/d/11_8WYqxKvx8l_nVwrG_Zb5QRdwdlX9P7/view?usp=drivesdk",
   },
   {
@@ -101,6 +102,7 @@ const projects = [
       ["응답 흐름 구현", "규정집을 검색해 신입 직원의 질문에 답변하는 PoC를 구성했습니다."],
     ],
     videoTitle: "룬드벡 AI PoC",
+    videoDescription: "인사·영업 신입 직원의 질문과 관련된 사내 규정을 Dify에서 찾아 답변을 만드는 챗봇입니다.",
     driveVideoUrl: "https://drive.google.com/file/d/1EKkZegum9x54mWsI6RMIgiFCCr7AlmqN/view?usp=drivesdk",
   },
   {
@@ -130,6 +132,7 @@ const projects = [
     results: [
       ["업로드 방식 개선", "촬영 후 자리에서 수행하던 개별 업로드를 촬영과 연결된 자동 업로드로 바꿨습니다."],
     ],
+    videoDescription: "휴대전화로 현장 사진을 찍으면 앱에서 자동으로 업로드하는 흐름입니다.",
     driveVideoUrl: "https://drive.google.com/file/d/13NE_oTZuYPYQuxPN6y259kxSN0L9nmE4/view?usp=drivesdk",
   },
   {
@@ -162,6 +165,7 @@ const projects = [
       ["조회 화면 구축", "현업이 궁금해하는 RPA 운영 정보를 한 화면에서 확인할 수 있게 구성했습니다."],
     ],
     videoTitle: "GMB RPA 보고 영상",
+    videoDescription: "Orchestrator 운영 데이터에서 현업이 자주 확인하는 정보를 골라 한 화면에 구성한 사례입니다.",
     driveVideoUrl: "https://drive.google.com/file/d/1mattoZTLs8f6fcpDhpLpJ-GEorTJplKF/view?usp=drivesdk",
   },
 ];

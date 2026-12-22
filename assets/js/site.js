@@ -12,6 +12,14 @@ const projectDetailMarkup = `
   </div>
 </header>
 <div class="container detail-content">
+  <section class="video-row demo-section" aria-labelledby="demo-title" data-demo-section hidden>
+    <div class="video-copy">
+      <h2 id="demo-title">프로젝트 시연 영상</h2>
+      <p data-video-description></p>
+    </div>
+    <div class="video-frame" data-video-frame></div>
+  </section>
+
   <div class="problem-solution">
     <section aria-labelledby="problem-title"><h2 id="problem-title">문제점</h2><p data-field="problem"></p></section>
     <section aria-labelledby="solution-title"><h2 id="solution-title">개선 방안</h2><p data-field="solution"></p></section>
@@ -45,14 +53,10 @@ const projectDetailMarkup = `
     <div data-next-step hidden><h3>실제 도입 시 확장 방안</h3><p data-field="nextStep"></p></div>
   </section>
 
-  <section class="demo-section" aria-labelledby="demo-title" data-demo-section hidden>
-    <div><h2 id="demo-title">프로젝트 시연 영상</h2><p>구현 흐름과 화면을 영상으로 확인할 수 있습니다.</p></div>
-    <button type="button" class="button button-primary" data-open-video><span aria-hidden="true">▶</span> 시연 영상 보기</button>
-  </section>
 </div>
 `;
 
-function renderProjectCards(grid, openVideo, openProject) {
+function renderProjectCards(grid, openProject) {
   const template = document.querySelector("#project-card");
 
   for (const project of projects) {
@@ -84,8 +88,12 @@ function renderProjectCards(grid, openVideo, openProject) {
         openProject(link, project);
       });
     }
-    const video = card.querySelector("[data-card-video]");
-    video.hidden = !bindProjectVideo(video, project, openVideo);
+    const videoLink = card.querySelector("[data-card-video]");
+    if (drivePreviewUrl(project.driveVideoUrl)) {
+      videoLink.href = `#video-${project.id}`;
+      videoLink.setAttribute("aria-label", `${project.title} 시연 영상으로 이동`);
+      videoLink.hidden = false;
+    }
 
     if (project.featured) {
       card.querySelector(".project-card").classList.add("featured");
@@ -97,16 +105,18 @@ function renderProjectCards(grid, openVideo, openProject) {
   }
 }
 
-function renderDemoVideos(list, openVideo) {
-  const template = document.querySelector("#video-card");
+function renderDemoVideos(list) {
+  const template = document.querySelector("#video-row");
 
   for (const project of projects) {
-    const card = template.content.cloneNode(true);
-    const trigger = card.querySelector("button");
-    if (!bindProjectVideo(trigger, project, openVideo)) continue;
+    const preview = drivePreviewUrl(project.driveVideoUrl);
+    if (!preview) continue;
 
-    card.querySelector(".video-name").textContent = project.videoTitle ?? project.title;
-    list.append(card);
+    const row = template.content.firstElementChild.cloneNode(true);
+    row.id = `video-${project.id}`;
+    row.querySelector("[data-video-title]").textContent = project.videoTitle ?? project.title;
+    renderVideoPlayer(row, project, preview);
+    list.append(row);
   }
 }
 
@@ -122,7 +132,7 @@ function renderFlow(list, steps) {
   }
 }
 
-function renderProjectDetail(detail, project, openVideo) {
+function renderProjectDetail(detail, project) {
   detail.innerHTML = projectDetailMarkup;
   for (const field of detail.querySelectorAll("[data-field]")) {
     field.textContent = project[field.dataset.field] ?? "";
@@ -159,19 +169,25 @@ function renderProjectDetail(detail, project, openVideo) {
     results.append(term, definition);
   }
 
-  const demo = detail.querySelector("[data-demo-section]");
-  demo.hidden = !bindProjectVideo(demo.querySelector("[data-open-video]"), project, openVideo);
+  const preview = drivePreviewUrl(project.driveVideoUrl);
+  if (preview) {
+    const demo = detail.querySelector("[data-demo-section]");
+    renderVideoPlayer(demo, project, preview);
+    demo.hidden = false;
+  }
   detail.hidden = false;
 }
 
-function bindProjectVideo(trigger, project, openVideo) {
-  const preview = drivePreviewUrl(project.driveVideoUrl);
-  if (!preview) return false;
-
+function renderVideoPlayer(section, project, preview) {
   const title = project.videoTitle ?? project.title;
-  trigger.setAttribute("aria-label", `${title} 재생`);
-  trigger.addEventListener("click", () => openVideo(trigger, title, preview));
-  return true;
+  section.querySelector("[data-video-description]").textContent = project.videoDescription ?? project.summary;
+
+  const frame = document.createElement("iframe");
+  frame.title = `${title} 영상 플레이어`;
+  frame.loading = "lazy";
+  frame.allowFullscreen = true;
+  frame.src = preview.href;
+  section.querySelector("[data-video-frame]").append(frame);
 }
 
 function drivePreviewUrl(shareUrl) {
@@ -204,7 +220,7 @@ function closeOnBackdropClick(event) {
   if (outside) dialog.close();
 }
 
-function setupProjectDialog(dialog, openVideo) {
+function setupProjectDialog(dialog) {
   const body = dialog.querySelector(".project-dialog-body");
   const detail = dialog.querySelector("[data-dialog-detail]");
   let activeTrigger;
@@ -218,14 +234,14 @@ function setupProjectDialog(dialog, openVideo) {
   });
 
   return (trigger, project) => {
-    renderProjectDetail(detail, project, openVideo);
+    renderProjectDetail(detail, project);
     activeTrigger = trigger;
     dialog.showModal();
     body.scrollTop = 0;
   };
 }
 
-function setupDriveDialog(dialog) {
+function setupPosterDialog(dialog) {
   const heading = dialog.querySelector("h2");
   const content = dialog.querySelector(".drive-content");
   const original = dialog.querySelector("[data-drive-original]");
@@ -243,21 +259,16 @@ function setupDriveDialog(dialog) {
     activeTrigger = trigger;
     heading.textContent = title;
     const frame = document.createElement("iframe");
-    frame.title = original ? `${title} 포스터 미리보기` : `${title} 재생`;
+    frame.title = `${title} 포스터 미리보기`;
     frame.src = preview.href;
-    if (original) {
-      original.href = trigger.href;
-    } else {
-      frame.allow = "autoplay; fullscreen";
-      frame.allowFullscreen = true;
-    }
+    original.href = trigger.href;
     content.replaceChildren(frame);
     dialog.showModal();
   };
 }
 
 function setupPosterPreviews(dialog) {
-  const openPoster = setupDriveDialog(dialog);
+  const openPoster = setupPosterDialog(dialog);
   for (const link of document.querySelectorAll("[data-poster-preview]")) {
     const preview = drivePreviewUrl(link.href);
     if (!preview) continue;
@@ -272,7 +283,6 @@ function setupPosterPreviews(dialog) {
   }
 }
 
-const openVideo = setupDriveDialog(document.querySelector("[data-video-dialog]"));
 const projectGrid = document.querySelector("[data-project-grid]");
 const projectDetail = document.querySelector("[data-project-detail]");
 const projectDialog = document.querySelector("[data-project-dialog]");
@@ -280,20 +290,20 @@ const videoList = document.querySelector("[data-video-list]");
 const posterDialog = document.querySelector("[data-poster-dialog]");
 if (projectGrid) {
   const openProject = typeof projectDialog?.showModal === "function"
-    ? setupProjectDialog(projectDialog, openVideo) : null;
-  renderProjectCards(projectGrid, openVideo, openProject);
+    ? setupProjectDialog(projectDialog) : null;
+  renderProjectCards(projectGrid, openProject);
 }
 if (projectDetail) {
   const projectId = new URLSearchParams(location.search).get("id");
   const project = projects.find(({ id }) => id === projectId);
   if (project) {
     document.title = `${project.title} | 김현재 AX 포트폴리오`;
-    renderProjectDetail(projectDetail, project, openVideo);
+    renderProjectDetail(projectDetail, project);
   } else {
     document.querySelector("[data-project-missing]").hidden = false;
   }
 }
-if (videoList) renderDemoVideos(videoList, openVideo);
+if (videoList) renderDemoVideos(videoList);
 if (posterDialog) setupPosterPreviews(posterDialog);
 
 const linkedDetails = document.getElementById(location.hash.slice(1));

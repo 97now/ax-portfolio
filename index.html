@@ -6,10 +6,10 @@
   <meta name="description" content="AI PoC와 RPA 구축·운영 경험을 소개하는 김현재의 AX 직무 포트폴리오입니다.">
   <meta name="theme-color" content="#e4eff6">
   <title>김현재 | AX 포트폴리오 v3</title>
-  <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/story.css?v=3.3">
-  <script src="assets/js/projects.js" defer></script>
-  <script src="assets/js/site.js?v=3.1" defer></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=3.5">
+  <link rel="stylesheet" href="assets/css/story.css?v=3.8">
+  <script src="assets/js/projects.js?v=3.4" defer></script>
+  <script src="assets/js/site.js?v=3.5" defer></script>
 </head>
 <body class="story-home" id="top">
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -61,6 +61,14 @@
             <div>
               <h2 id="skills-title">핵심 역량</h2>
               <p>업무 분석, 구현, 운영 정보 시각화</p>
+              <ul class="tech-stack" role="list" aria-label="사용 기술과 역량">
+                <li><span class="tech-icon tech-icon-workflow" aria-hidden="true"></span>n8n</li>
+                <li><span class="tech-icon tech-icon-knowledge" aria-hidden="true"></span>Dify 구축·운영</li>
+                <li><span class="tech-icon tech-icon-workflow" aria-hidden="true"></span>RPA 개발·운영</li>
+                <li><span class="tech-icon tech-icon-terminal" aria-hidden="true">&gt;_</span>CLI 활용</li>
+                <li><span class="tech-icon tech-icon-code" aria-hidden="true">{ }</span>Java</li>
+                <li><span class="tech-icon tech-icon-database" aria-hidden="true"></span>DB 활용</li>
+              </ul>
             </div>
           </div>
           <dl class="skill-list">
@@ -252,7 +260,7 @@
               <p class="card-summary"></p>
               <div class="card-actions">
                 <a class="button button-secondary card-link">프로젝트 상세</a>
-                <button type="button" class="button button-secondary" data-card-video hidden><span aria-hidden="true">▶</span> 시연 영상</button>
+                <a class="button button-secondary" data-card-video hidden>시연 영상 <span aria-hidden="true">↓</span></a>
               </div>
             </div>
             <div class="card-preview" aria-hidden="true"><ol class="card-flow"></ol></div>
@@ -265,12 +273,13 @@
           <div class="section-heading"><h2 id="videos-title">시연 영상</h2></div>
           <ul class="video-list" data-video-list></ul>
           <noscript><p>시연 영상을 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
-          <template id="video-card">
-            <li>
-              <button type="button" class="video-card">
-                <span class="video-play" aria-hidden="true">▶</span>
-                <span class="video-name"></span>
-              </button>
+          <template id="video-row">
+            <li class="video-row" tabindex="-1">
+              <div class="video-copy">
+                <h3 data-video-title></h3>
+                <p data-video-description></p>
+              </div>
+              <div class="video-frame" data-video-frame></div>
             </li>
           </template>
         </div>
@@ -293,14 +302,6 @@
     <div class="project-dialog-body">
       <article data-dialog-detail></article>
     </div>
-  </dialog>
-
-  <dialog class="drive-dialog" data-video-dialog aria-labelledby="video-title">
-    <div class="drive-dialog-header">
-      <h2 id="video-title">시연 영상</h2>
-      <form method="dialog"><button type="submit" class="close-button" aria-label="영상 팝업 닫기" autofocus>×</button></form>
-    </div>
-    <div class="drive-content"></div>
   </dialog>
 
   <dialog class="drive-dialog poster-dialog" data-poster-dialog aria-labelledby="poster-title">
