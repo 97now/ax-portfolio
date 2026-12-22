@@ -185,6 +185,7 @@ function renderVideoPlayer(section, project, preview) {
   const frame = document.createElement("iframe");
   frame.title = `${title} 영상 플레이어`;
   frame.loading = "lazy";
+  frame.allow = "autoplay; fullscreen";
   frame.allowFullscreen = true;
   frame.src = preview.href;
   section.querySelector("[data-video-frame]").append(frame);
